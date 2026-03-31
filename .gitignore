@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+
+# Build output
+build/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
