@@ -1,0 +1,15 @@
+Sprite and UI Testing Summary
+
+We tested the sprite and UI components using unit testing.
+
+Sprite:
+- EmptySprite: validated dimensions and behavior
+- SpriteStore: tested resource loading, caching, and error handling
+- AnimatedSprite: tested frame behavior and restart logic
+
+UI:
+- PacKeyListener: tested mapped and unmapped key handling
+- PacManUiBuilder: tested builder chaining behavior
+- ScorePanel: tested score display, death state, and custom formatting
+
+These tests ensure correct behavior across rendering, input handling, and UI display logic.
