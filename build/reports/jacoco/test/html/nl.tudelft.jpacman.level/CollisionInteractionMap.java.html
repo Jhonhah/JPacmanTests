@@ -46,8 +46,8 @@ public class CollisionInteractionMap implements CollisionMap {
      */
     public &lt;C1 extends Unit, C2 extends Unit&gt; void onCollision(
         Class&lt;C1&gt; collider, Class&lt;C2&gt; collidee, CollisionHandler&lt;C1, C2&gt; handler) {
-<span class="nc" id="L49">        onCollision(collider, collidee, true, handler);</span>
-<span class="nc" id="L50">    }</span>
+<span class="fc" id="L49">        onCollision(collider, collidee, true, handler);</span>
+<span class="fc" id="L50">    }</span>
 
     /**
      * Adds a collision interaction to this collection.
@@ -71,11 +71,11 @@ public class CollisionInteractionMap implements CollisionMap {
     public &lt;C1 extends Unit, C2 extends Unit&gt; void onCollision(
         Class&lt;C1&gt; collider, Class&lt;C2&gt; collidee, boolean symetric,
         CollisionHandler&lt;C1, C2&gt; handler) {
-<span class="nc" id="L74">        addHandler(collider, collidee, handler);</span>
-<span class="nc bnc" id="L75" title="All 2 branches missed.">        if (symetric) {</span>
-<span class="nc" id="L76">            addHandler(collidee, collider, new InverseCollisionHandler&lt;&gt;(handler));</span>
+<span class="fc" id="L74">        addHandler(collider, collidee, handler);</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">        if (symetric) {</span>
+<span class="fc" id="L76">            addHandler(collidee, collider, new InverseCollisionHandler&lt;&gt;(handler));</span>
         }
-<span class="nc" id="L78">    }</span>
+<span class="fc" id="L78">    }</span>
 
     /**
      * Adds the collision interaction..
@@ -89,13 +89,13 @@ public class CollisionInteractionMap implements CollisionMap {
      */
     private void addHandler(Class&lt;? extends Unit&gt; collider,
                             Class&lt;? extends Unit&gt; collidee, CollisionHandler&lt;?, ?&gt; handler) {
-<span class="nc bnc" id="L92" title="All 2 branches missed.">        if (!handlers.containsKey(collider)) {</span>
-<span class="nc" id="L93">            handlers.put(collider, new HashMap&lt;&gt;());</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (!handlers.containsKey(collider)) {</span>
+<span class="fc" id="L93">            handlers.put(collider, new HashMap&lt;&gt;());</span>
         }
 
-<span class="nc" id="L96">        Map&lt;Class&lt;? extends Unit&gt;, CollisionHandler&lt;?, ?&gt;&gt; map = handlers.get(collider);</span>
-<span class="nc" id="L97">        map.put(collidee, handler);</span>
-<span class="nc" id="L98">    }</span>
+<span class="fc" id="L96">        Map&lt;Class&lt;? extends Unit&gt;, CollisionHandler&lt;?, ?&gt;&gt; map = handlers.get(collider);</span>
+<span class="fc" id="L97">        map.put(collidee, handler);</span>
+<span class="fc" id="L98">    }</span>
 
     /**
      * Handles the collision between two colliding parties, if a suitable
@@ -117,22 +117,22 @@ public class CollisionInteractionMap implements CollisionMap {
                                                            C2 collidee) {
 <span class="fc" id="L118">        Class&lt;? extends Unit&gt; colliderKey = getMostSpecificClass(handlers, collider.getClass());</span>
 <span class="pc bpc" id="L119" title="1 of 2 branches missed.">        if (colliderKey == null) {</span>
-<span class="fc" id="L120">            return;</span>
+<span class="nc" id="L120">            return;</span>
         }
 
-<span class="nc" id="L123">        Map&lt;Class&lt;? extends Unit&gt;, CollisionHandler&lt;?, ?&gt;&gt; map = handlers.get(colliderKey);</span>
-<span class="nc" id="L124">        Class&lt;? extends Unit&gt; collideeKey = getMostSpecificClass(map, collidee.getClass());</span>
-<span class="nc bnc" id="L125" title="All 2 branches missed.">        if (collideeKey == null) {</span>
+<span class="fc" id="L123">        Map&lt;Class&lt;? extends Unit&gt;, CollisionHandler&lt;?, ?&gt;&gt; map = handlers.get(colliderKey);</span>
+<span class="fc" id="L124">        Class&lt;? extends Unit&gt; collideeKey = getMostSpecificClass(map, collidee.getClass());</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">        if (collideeKey == null) {</span>
 <span class="nc" id="L126">            return;</span>
         }
 
-<span class="nc" id="L129">        CollisionHandler&lt;C1, C2&gt; collisionHandler = (CollisionHandler&lt;C1, C2&gt;) map.get(collideeKey);</span>
-<span class="nc bnc" id="L130" title="All 2 branches missed.">        if (collisionHandler == null) {</span>
+<span class="fc" id="L129">        CollisionHandler&lt;C1, C2&gt; collisionHandler = (CollisionHandler&lt;C1, C2&gt;) map.get(collideeKey);</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">        if (collisionHandler == null) {</span>
 <span class="nc" id="L131">            return;</span>
         }
 
-<span class="nc" id="L134">        collisionHandler.handleCollision(collider, collidee);</span>
-<span class="nc" id="L135">    }</span>
+<span class="fc" id="L134">        collisionHandler.handleCollision(collider, collidee);</span>
+<span class="fc" id="L135">    }</span>
 
     /**
      * Figures out the most specific class that is listed in the map. I.e. if A
@@ -147,12 +147,12 @@ public class CollisionInteractionMap implements CollisionMap {
     private Class&lt;? extends Unit&gt; getMostSpecificClass(
         Map&lt;Class&lt;? extends Unit&gt;, ?&gt; map, Class&lt;? extends Unit&gt; key) {
 <span class="fc" id="L149">        List&lt;Class&lt;? extends Unit&gt;&gt; collideeInheritance = getInheritance(key);</span>
-<span class="fc bfc" id="L150" title="All 2 branches covered.">        for (Class&lt;? extends Unit&gt; pointer : collideeInheritance) {</span>
-<span class="pc bpc" id="L151" title="1 of 2 branches missed.">            if (map.containsKey(pointer)) {</span>
-<span class="nc" id="L152">                return pointer;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">        for (Class&lt;? extends Unit&gt; pointer : collideeInheritance) {</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">            if (map.containsKey(pointer)) {</span>
+<span class="fc" id="L152">                return pointer;</span>
             }
 <span class="fc" id="L154">        }</span>
-<span class="fc" id="L155">        return null;</span>
+<span class="nc" id="L155">        return null;</span>
     }
 
     /**
@@ -176,8 +176,8 @@ public class CollisionInteractionMap implements CollisionMap {
 <span class="pc bpc" id="L176" title="1 of 4 branches missed.">            if (superClass != null &amp;&amp; Unit.class.isAssignableFrom(superClass)) {</span>
 <span class="fc" id="L177">                found.add((Class&lt;? extends Unit&gt;) superClass);</span>
             }
-<span class="pc bpc" id="L179" title="1 of 2 branches missed.">            for (Class&lt;?&gt; classInterface : current.getInterfaces()) {</span>
-<span class="nc bnc" id="L180" title="All 2 branches missed.">                if (Unit.class.isAssignableFrom(classInterface)) {</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">            for (Class&lt;?&gt; classInterface : current.getInterfaces()) {</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">                if (Unit.class.isAssignableFrom(classInterface)) {</span>
 <span class="nc" id="L181">                    found.add((Class&lt;? extends Unit&gt;) classInterface);</span>
                 }
             }
@@ -234,9 +234,9 @@ public class CollisionInteractionMap implements CollisionMap {
          * @param handler
          *            The symmetric handler for this collision.
          */
-<span class="nc" id="L237">        InverseCollisionHandler(CollisionHandler&lt;C2, C1&gt; handler) {</span>
-<span class="nc" id="L238">            this.handler = handler;</span>
-<span class="nc" id="L239">        }</span>
+<span class="fc" id="L237">        InverseCollisionHandler(CollisionHandler&lt;C2, C1&gt; handler) {</span>
+<span class="fc" id="L238">            this.handler = handler;</span>
+<span class="fc" id="L239">        }</span>
 
         /**
          * Handles this collision by flipping the collider and collidee, making
