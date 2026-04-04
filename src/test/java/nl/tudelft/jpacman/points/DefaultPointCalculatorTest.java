@@ -79,6 +79,18 @@ class DefaultPointCalculatorTest {
         assertEquals(3, player.getScore());
     }
 
+    //Added this test for edge-case testing...
+    @Test
+    void consumingMultiplePelletsAccumulatesScore() {
+        Pellet first = new Pellet(2, new EmptySprite());
+        Pellet second = new Pellet(4, new EmptySprite());
+
+        calculator.consumedAPellet(player, first);
+        calculator.consumedAPellet(player, second);
+
+        assertEquals(6, player.getScore());
+    }
+
     /**
      * Minimal concrete Player implementation for point calculator tests.
      */
