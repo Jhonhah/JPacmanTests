@@ -7,9 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 
-/**
- * Tests for DefaultPlayerInteractionMap.
- */
+
 public class DefaultPlayerInteractionMapTest {
 
     private PointCalculator pointCalculator;
