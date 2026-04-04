@@ -108,7 +108,7 @@ public class MapParser {
      */
     protected void addSquare(Square[][] grid, List&lt;Ghost&gt; ghosts,
                              List&lt;Square&gt; startPositions, int x, int y, char c) {
-<span class="fc bfc" id="L111" title="All 6 branches covered.">        switch (c) {</span>
+<span class="pc bpc" id="L111" title="1 of 6 branches missed.">        switch (c) {</span>
             case ' ':
 <span class="fc" id="L113">                grid[x][y] = boardCreator.createGround();</span>
 <span class="fc" id="L114">                break;</span>
@@ -130,7 +130,7 @@ public class MapParser {
 <span class="fc" id="L130">                startPositions.add(playerSquare);</span>
 <span class="fc" id="L131">                break;</span>
             default:
-<span class="fc" id="L133">                throw new PacmanConfigurationException(&quot;Invalid character at &quot;</span>
+<span class="nc" id="L133">                throw new PacmanConfigurationException(&quot;Invalid character at &quot;</span>
                     + x + &quot;,&quot; + y + &quot;: &quot; + c);
         }
 <span class="fc" id="L136">    }</span>
@@ -183,26 +183,26 @@ public class MapParser {
      * @throws PacmanConfigurationException if map is not OK.
      */
     private void checkMapFormat(List&lt;String&gt; text) {
-<span class="fc bfc" id="L186" title="All 2 branches covered.">        if (text == null) {</span>
-<span class="fc" id="L187">            throw new PacmanConfigurationException(</span>
+<span class="pc bpc" id="L186" title="1 of 2 branches missed.">        if (text == null) {</span>
+<span class="nc" id="L187">            throw new PacmanConfigurationException(</span>
                 &quot;Input text cannot be null.&quot;);
         }
 
-<span class="fc bfc" id="L191" title="All 2 branches covered.">        if (text.isEmpty()) {</span>
-<span class="fc" id="L192">            throw new PacmanConfigurationException(</span>
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">        if (text.isEmpty()) {</span>
+<span class="nc" id="L192">            throw new PacmanConfigurationException(</span>
                 &quot;Input text must consist of at least 1 row.&quot;);
         }
 
 <span class="fc" id="L196">        int width = text.get(0).length();</span>
 
-<span class="fc bfc" id="L198" title="All 2 branches covered.">        if (width == 0) {</span>
-<span class="fc" id="L199">            throw new PacmanConfigurationException(</span>
+<span class="pc bpc" id="L198" title="1 of 2 branches missed.">        if (width == 0) {</span>
+<span class="nc" id="L199">            throw new PacmanConfigurationException(</span>
                 &quot;Input text lines cannot be empty.&quot;);
         }
 
 <span class="fc bfc" id="L203" title="All 2 branches covered.">        for (String line : text) {</span>
-<span class="fc bfc" id="L204" title="All 2 branches covered.">            if (line.length() != width) {</span>
-<span class="fc" id="L205">                throw new PacmanConfigurationException(</span>
+<span class="pc bpc" id="L204" title="1 of 2 branches missed.">            if (line.length() != width) {</span>
+<span class="nc" id="L205">                throw new PacmanConfigurationException(</span>
                     &quot;Input text lines are not of equal width.&quot;);
             }
 <span class="fc" id="L208">        }</span>
@@ -245,8 +245,8 @@ public class MapParser {
     )
     public Level parseMap(String mapName) throws IOException {
 <span class="fc" id="L247">        try (InputStream boardStream = MapParser.class.getResourceAsStream(mapName)) {</span>
-<span class="fc bfc" id="L248" title="All 2 branches covered.">            if (boardStream == null) {</span>
-<span class="fc" id="L249">                throw new PacmanConfigurationException(&quot;Could not get resource for: &quot; + mapName);</span>
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">            if (boardStream == null) {</span>
+<span class="nc" id="L249">                throw new PacmanConfigurationException(&quot;Could not get resource for: &quot; + mapName);</span>
             }
 <span class="fc" id="L251">            return parseMap(boardStream);</span>
         }
@@ -256,7 +256,7 @@ public class MapParser {
      * @return the BoardCreator
      */
     protected BoardFactory getBoardCreator() {
-<span class="fc" id="L259">        return boardCreator;</span>
+<span class="nc" id="L259">        return boardCreator;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

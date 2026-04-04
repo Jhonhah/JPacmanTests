@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.tudelft.jpacman.board.BoardTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-01T14:26:09" hostname="Jonahs-MacBook-Air.local" time="0.034">
+<testsuite name="nl.tudelft.jpacman.board.BoardTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-03T22:32:12" hostname="Jonahs-MacBook-Air.local" time="0.046">
   <properties/>
-  <testcase name="verifyWidth()" classname="nl.tudelft.jpacman.board.BoardTest" time="0.0"/>
-  <testcase name="verifyHeight()" classname="nl.tudelft.jpacman.board.BoardTest" time="0.0"/>
-  <testcase name="[1] 0, 0" classname="nl.tudelft.jpacman.board.BoardTest" time="0.008"/>
+  <testcase name="verifyWidth()" classname="nl.tudelft.jpacman.board.BoardTest" time="0.001"/>
+  <testcase name="verifyHeight()" classname="nl.tudelft.jpacman.board.BoardTest" time="0.001"/>
+  <testcase name="[1] 0, 0" classname="nl.tudelft.jpacman.board.BoardTest" time="0.009"/>
   <testcase name="[2] 1, 2" classname="nl.tudelft.jpacman.board.BoardTest" time="0.001"/>
   <testcase name="[3] 0, 1" classname="nl.tudelft.jpacman.board.BoardTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
