@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.tudelft.jpacman.level.LevelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-04-03T22:32:12" hostname="Jonahs-MacBook-Air.local" time="0.05">
+<testsuite name="nl.tudelft.jpacman.level.LevelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-04-04T00:27:12" hostname="Jonahs-MacBook-Air.local" time="0.03">
   <properties/>
-  <testcase name="startStop()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.014"/>
-  <testcase name="registerSecondPlayer()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.027"/>
-  <testcase name="registerThirdPlayer()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.001"/>
+  <testcase name="startStop()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.009"/>
+  <testcase name="registerSecondPlayer()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.015"/>
+  <testcase name="registerThirdPlayer()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.0"/>
   <testcase name="registerPlayerTwice()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.001"/>
-  <testcase name="registerPlayer()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.0"/>
+  <testcase name="registerPlayer()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.001"/>
   <testcase name="stop()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.0"/>
-  <testcase name="start()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.001"/>
+  <testcase name="start()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.0"/>
   <testcase name="noStart()" classname="nl.tudelft.jpacman.level.LevelTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

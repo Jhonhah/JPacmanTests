@@ -126,8 +126,8 @@ public class Level {
      *            The observer to be removed.
      */
     public void removeObserver(LevelObserver observer) {
-<span class="nc" id="L129">        observers.remove(observer);</span>
-<span class="nc" id="L130">    }</span>
+<span class="fc" id="L129">        observers.remove(observer);</span>
+<span class="fc" id="L130">    }</span>
 
     /**
      * Registers a player on this level, assigning him to a starting position. A
@@ -174,8 +174,8 @@ public class Level {
 <span class="pc bpc" id="L174" title="1 of 2 branches missed.">        assert direction != null;</span>
 <span class="pc bpc" id="L175" title="1 of 2 branches missed.">        assert unit.hasSquare();</span>
 
-<span class="pc bpc" id="L177" title="1 of 2 branches missed.">        if (!isInProgress()) {</span>
-<span class="nc" id="L178">            return;</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">        if (!isInProgress()) {</span>
+<span class="fc" id="L178">            return;</span>
         }
 
 <span class="fc" id="L181">        synchronized (moveLock) {</span>
@@ -269,9 +269,9 @@ public class Level {
 <span class="fc" id="L269">            }</span>
         }
 <span class="fc bfc" id="L271" title="All 2 branches covered.">        if (remainingPellets() == 0) {</span>
-<span class="pc bpc" id="L272" title="1 of 2 branches missed.">            for (LevelObserver observer : observers) {</span>
-<span class="nc" id="L273">                observer.levelWon();</span>
-<span class="nc" id="L274">            }</span>
+<span class="fc bfc" id="L272" title="All 2 branches covered.">            for (LevelObserver observer : observers) {</span>
+<span class="fc" id="L273">                observer.levelWon();</span>
+<span class="fc" id="L274">            }</span>
         }
 <span class="fc" id="L276">    }</span>
 
@@ -345,7 +345,7 @@ public class Level {
         @Override
         public void run() {
 <span class="fc" id="L347">            Direction nextMove = npc.nextMove();</span>
-<span class="fc bfc" id="L348" title="All 2 branches covered.">            if (nextMove != null) {</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">            if (nextMove != null) {</span>
 <span class="fc" id="L349">                move(npc, nextMove);</span>
             }
 <span class="fc" id="L351">            long interval = npc.getInterval();</span>
