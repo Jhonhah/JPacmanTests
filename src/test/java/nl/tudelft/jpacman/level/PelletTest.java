@@ -6,9 +6,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-/**
- * Tests for the Pellet class.
- */
 public class PelletTest {
 
     private Sprite sprite;
@@ -22,14 +19,12 @@ public class PelletTest {
 
     @Test
     void testGetValue() {
-        assertEquals(10, pellet.getValue(),
-                "Pellet should return the correct point value");
+        assertEquals(10, pellet.getValue());
     }
 
     @Test
     void testGetSprite() {
-        assertEquals(sprite, pellet.getSprite(),
-                "Pellet should return the sprite passed in the constructor");
+        assertEquals(sprite, pellet.getSprite());
     }
 
     @Test
