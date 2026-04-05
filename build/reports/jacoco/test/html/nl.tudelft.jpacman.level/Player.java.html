@@ -73,11 +73,11 @@ public class Player extends Unit {
      *            &lt;code&gt;true&lt;/code&gt; iff this player is alive.
      */
     public void setAlive(boolean isAlive) {
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        if (isAlive) {</span>
-<span class="nc" id="L77">            deathSprite.setAnimating(false);</span>
-<span class="nc" id="L78">            this.killer = null;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (isAlive) {</span>
+<span class="fc" id="L77">            deathSprite.setAnimating(false);</span>
+<span class="fc" id="L78">            this.killer = null;</span>
         }
-<span class="pc bpc" id="L80" title="1 of 2 branches missed.">        if (!isAlive) {</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (!isAlive) {</span>
 <span class="fc" id="L81">            deathSprite.restart();</span>
         }
 <span class="fc" id="L83">        this.alive = isAlive;</span>
@@ -89,7 +89,7 @@ public class Player extends Unit {
      * @return &lt;code&gt;Unit&lt;/code&gt; iff the player died by collision, otherwise &lt;code&gt;null&lt;/code&gt;.
      */
     public Unit getKiller() {
-<span class="nc" id="L92">        return killer;</span>
+<span class="fc" id="L92">        return killer;</span>
     }
 
     /**
@@ -112,10 +112,10 @@ public class Player extends Unit {
 
     @Override
     public Sprite getSprite() {
-<span class="pc bpc" id="L115" title="1 of 2 branches missed.">        if (isAlive()) {</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        if (isAlive()) {</span>
 <span class="fc" id="L116">            return sprites.get(getDirection());</span>
         }
-<span class="nc" id="L118">        return deathSprite;</span>
+<span class="fc" id="L118">        return deathSprite;</span>
     }
 
     /**
