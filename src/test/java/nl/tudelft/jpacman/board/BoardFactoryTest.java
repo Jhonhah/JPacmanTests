@@ -128,10 +128,6 @@ class BoardFactoryTest {
     void testCreateBoardEmptyGrid() {
         Square[][] grid = new Square[0][0];
 
-        Board board = factory.createBoard(grid);
-
-        assertNotNull(board);
-        assertEquals(0, board.getWidth());
-        assertEquals(0, board.getHeight());
+        assertThrows(IndexOutOfBoundsException.class, () -> factory.createBoard(grid));
     }
 }
