@@ -1,6 +1,8 @@
 package nl.tudelft.jpacman.board;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -8,50 +10,91 @@ import org.junit.jupiter.api.Test;
 /**
  * Test suite to confirm that {@link Unit}s correctly (de)occupy squares.
  *
- * @author Jeroen Roosen 
+ * @author Jeroen Roosen
  *
  */
 class OccupantTest {
 
-    /**
-     * The unit under test.
-     */
     private Unit unit;
 
-    /**
-     * Resets the unit under test.
-     */
     @BeforeEach
     void setUp() {
         unit = new BasicUnit();
     }
 
-    /**
-     * Asserts that a unit has no square to start with.
-     */
     @Test
     void noStartSquare() {
-        // Remove the following placeholder:
-        assertThat(unit).isNotNull();
+        assertFalse(unit.hasSquare());
     }
 
-    /**
-     * Tests that the unit indeed has the target square as its base after
-     * occupation.
-     */
     @Test
     void testOccupy() {
-        // Remove the following placeholder:
-        assertThat(unit).isNotNull();
+        BasicSquare square = new BasicSquare();
+        unit.occupy(square);
+
+        assertTrue(unit.hasSquare());
+        assertEquals(unit.getSquare(), square);
+        assertTrue(square.getOccupants().contains(unit));
     }
 
-    /**
-     * Test that the unit indeed has the target square as its base after
-     * double occupation.
-     */
     @Test
     void testReoccupy() {
-        // Remove the following placeholder:
-        assertThat(unit).isNotNull();
+        BasicSquare square1 = new BasicSquare();
+        BasicSquare square2 = new BasicSquare();
+
+        unit.occupy(square1);
+        assertEquals(unit.getSquare(), square1);
+        assertTrue(square1.getOccupants().contains(unit));
+        assertFalse(square2.getOccupants().contains(unit));
+
+        unit.occupy(square2);
+        assertEquals(unit.getSquare(), square2);
+        assertTrue(square2.getOccupants().contains(unit));
+        assertFalse(square1.getOccupants().contains(unit));
+    }
+
+    @Test
+    void testLeaveSquare() {
+        BasicSquare square = new BasicSquare();
+        unit.occupy(square);
+
+        assertTrue(unit.hasSquare());
+
+        unit.leaveSquare();
+
+        assertFalse(unit.hasSquare());
+        assertFalse(square.getOccupants().contains(unit));
+    }
+
+    @Test
+    void testDirectionManagement() {
+        assertEquals(unit.getDirection(), Direction.EAST);
+
+        unit.setDirection(Direction.NORTH);
+        assertEquals(unit.getDirection(), Direction.NORTH);
+
+        unit.setDirection(Direction.SOUTH);
+        assertEquals(unit.getDirection(), Direction.SOUTH);
+
+        unit.setDirection(Direction.WEST);
+        assertEquals(unit.getDirection(), Direction.WEST);
+
+        unit.setDirection(Direction.EAST);
+        assertEquals(unit.getDirection(), Direction.EAST);
+    }
+
+    @Test
+    void testUnitSquareInvariant() {
+        BasicSquare square = new BasicSquare();
+
+        assertFalse(unit.hasSquare());
+
+        unit.occupy(square);
+        assertTrue(unit.hasSquare());
+        assertTrue(square.getOccupants().contains(unit));
+
+        unit.leaveSquare();
+        assertFalse(unit.hasSquare());
+        assertFalse(square.getOccupants().contains(unit));
     }
 }
