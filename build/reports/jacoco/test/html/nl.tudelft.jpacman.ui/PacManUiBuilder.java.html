@@ -123,12 +123,12 @@ import nl.tudelft.jpacman.ui.ScorePanel.ScoreFormatter;
      * @return The builder.
      */
     public PacManUiBuilder addButton(String caption, Action action) {
-<span class="nc bnc" id="L126" title="All 2 branches missed.">        assert caption != null;</span>
-<span class="nc bnc" id="L127" title="All 2 branches missed.">        assert !caption.isEmpty();</span>
-<span class="nc bnc" id="L128" title="All 2 branches missed.">        assert action != null;</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">        assert caption != null;</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">        assert !caption.isEmpty();</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">        assert action != null;</span>
 
-<span class="nc" id="L130">        buttons.put(caption, action);</span>
-<span class="nc" id="L131">        return this;</span>
+<span class="fc" id="L130">        buttons.put(caption, action);</span>
+<span class="fc" id="L131">        return this;</span>
     }
 
     /**

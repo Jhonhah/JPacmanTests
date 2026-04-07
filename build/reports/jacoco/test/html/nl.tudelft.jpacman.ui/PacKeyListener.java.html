@@ -27,12 +27,12 @@ import java.util.Map;
 
     @Override
     public void keyPressed(KeyEvent event) {
-<span class="nc bnc" id="L30" title="All 2 branches missed.">        assert event != null;</span>
-<span class="nc" id="L31">        Action action = mappings.get(event.getKeyCode());</span>
-<span class="nc bnc" id="L32" title="All 2 branches missed.">        if (action != null) {</span>
-<span class="nc" id="L33">            action.doAction();</span>
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">        assert event != null;</span>
+<span class="fc" id="L31">        Action action = mappings.get(event.getKeyCode());</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (action != null) {</span>
+<span class="fc" id="L33">            action.doAction();</span>
         }
-<span class="nc" id="L35">    }</span>
+<span class="fc" id="L35">    }</span>
 
     @Override
     public void keyTyped(KeyEvent event) {

@@ -31,9 +31,9 @@ import javax.swing.JPanel;
 <span class="fc bfc" id="L31" title="All 2 branches covered.">        for (final String caption : buttons.keySet()) {</span>
 <span class="fc" id="L32">            JButton button = new JButton(caption);</span>
 <span class="fc" id="L33">            button.addActionListener(e -&gt; {</span>
-<span class="nc" id="L34">                buttons.get(caption).doAction();</span>
-<span class="nc" id="L35">                parent.requestFocusInWindow();</span>
-<span class="nc" id="L36">            });</span>
+<span class="fc" id="L34">                buttons.get(caption).doAction();</span>
+<span class="fc" id="L35">                parent.requestFocusInWindow();</span>
+<span class="fc" id="L36">            });</span>
 <span class="fc" id="L37">            add(button);</span>
 <span class="fc" id="L38">        }</span>
 <span class="fc" id="L39">    }</span>

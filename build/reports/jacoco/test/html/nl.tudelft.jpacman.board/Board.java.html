@@ -22,9 +22,9 @@
      */
     @SuppressWarnings(&quot;PMD.ArrayIsStoredDirectly&quot;)
 <span class="fc" id="L24">    Board(Square[][] grid) {</span>
-<span class="pc bpc" id="L25" title="1 of 2 branches missed.">        assert grid != null;</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        assert grid != null;</span>
 <span class="fc" id="L26">        this.board = grid;</span>
-<span class="pc bpc" id="L27" title="1 of 2 branches missed.">        assert invariant() : &quot;Initial grid cannot contain null squares&quot;;</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        assert invariant() : &quot;Initial grid cannot contain null squares&quot;;</span>
 <span class="fc" id="L28">    }</span>
 
     /**
@@ -34,8 +34,8 @@
     protected final boolean invariant() {
 <span class="fc bfc" id="L35" title="All 2 branches covered.">        for (Square[] row : board) {</span>
 <span class="fc bfc" id="L36" title="All 2 branches covered.">            for (Square square : row) {</span>
-<span class="pc bpc" id="L37" title="1 of 2 branches missed.">                if (square == null) {</span>
-<span class="nc" id="L38">                    return false;</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">                if (square == null) {</span>
+<span class="fc" id="L38">                    return false;</span>
                 }
             }
         }
@@ -73,7 +73,7 @@
      * @return The square at the given &lt;code&gt;x,y&lt;/code&gt; position (never null).
      */
     public Square squareAt(int x, int y) {
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        assert withinBorders(x, y);</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        assert withinBorders(x, y);</span>
 <span class="fc" id="L77">        Square result = board[x][y];</span>
 <span class="pc bpc" id="L78" title="1 of 2 branches missed.">        assert result != null : &quot;Follows from invariant.&quot;;</span>
 <span class="fc" id="L79">        return result;</span>
@@ -89,7 +89,7 @@
      * @return &lt;code&gt;true&lt;/code&gt; iff the position is on this board.
      */
     public boolean withinBorders(int x, int y) {
-<span class="pc bpc" id="L92" title="4 of 8 branches missed.">        return x &gt;= 0 &amp;&amp; x &lt; getWidth() &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; getHeight();</span>
+<span class="fc bfc" id="L92" title="All 8 branches covered.">        return x &gt;= 0 &amp;&amp; x &lt; getWidth() &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; getHeight();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

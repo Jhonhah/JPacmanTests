@@ -124,8 +124,8 @@ public class AnimatedSprite implements Sprite {
 
     @Override
     public Sprite split(int x, int y, int width, int height) {
-<span class="nc" id="L127">        update();</span>
-<span class="nc" id="L128">        return currentSprite().split(x, y, width, height);</span>
+<span class="fc" id="L127">        update();</span>
+<span class="fc" id="L128">        return currentSprite().split(x, y, width, height);</span>
     }
 
     /**
@@ -133,7 +133,7 @@ public class AnimatedSprite implements Sprite {
      */
     private void update() {
 <span class="fc" id="L135">        long now = System.currentTimeMillis();</span>
-<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        if (animating) {</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if (animating) {</span>
 <span class="fc bfc" id="L137" title="All 2 branches covered.">            while (lastUpdate &lt; now) {</span>
 <span class="fc" id="L138">                lastUpdate += animationDelay;</span>
 <span class="fc" id="L139">                current++;</span>
@@ -144,7 +144,7 @@ public class AnimatedSprite implements Sprite {
                 }
             }
         } else {
-<span class="nc" id="L147">            lastUpdate = now;</span>
+<span class="fc" id="L147">            lastUpdate = now;</span>
         }
 <span class="fc" id="L149">    }</span>
 
